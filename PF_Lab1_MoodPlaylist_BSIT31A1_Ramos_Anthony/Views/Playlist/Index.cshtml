@@ -1,0 +1,141 @@
+@model PF_Lab1_MoodPlaylist_BSIT31A1_Ramos_Anthony.Models.PlaylistIndexViewModel
+@{
+    ViewData["Title"] = "My Playlists - MoodPlaylist";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h2">
+                <i class="fas fa-music me-2"></i>
+                My Playlists
+            </h1>
+            <div class="btn-group">
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Create Playlist
+                </a>
+                <a asp-action="CreateMood" class="btn btn-outline-secondary">
+                    <i class="fas fa-tags"></i> Add Mood
+                </a>
+            </div>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="get" asp-action="Index" class="row g-3">
+                    <div class="col-md-6">
+                        <label for="searchTerm" class="form-label">Search Playlists</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="searchTerm" 
+                               name="searchTerm" 
+                               value="@Model.SearchTerm" 
+                               placeholder="Search by name, track, or mood..." />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="moodId" class="form-label">Filter by Mood</label>
+                        <select class="form-select" id="moodId" name="moodId">
+                            <option value="">All Moods</option>
+                            @foreach (var mood in Model.AllMoods)
+                            {
+                                @if (Model.SelectedMoodId == mood.Id)
+                                {
+                                    <option value="@mood.Id" selected="selected">
+                                        @mood.Name
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@mood.Id">
+                                        @mood.Name
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-outline-primary me-2">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Results -->
+        @if (Model.Playlists.Any())
+        {
+            <div class="row">
+                @foreach (var playlist in Model.Playlists)
+                {
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-list-music me-2"></i>
+                                    @playlist.Name
+                                </h5>
+                                
+                                @if (playlist.PlaylistMoods?.Any() == true)
+                                {
+                                    <div class="mb-2">
+                                        @foreach (var playlistMood in playlist.PlaylistMoods)
+                                        {
+                                            <span class="badge bg-secondary me-1">
+                                                <i class="fas fa-tag"></i> @playlistMood.Mood.Name
+                                            </span>
+                                        }
+                                    </div>
+                                }
+
+                                <p class="card-text text-muted">
+                                    <i class="fas fa-music"></i> 
+                                    @((playlist.Tracks?.Count() ?? 0)) tracks
+                                </p>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <div class="btn-group w-100" role="group">
+                                    <a asp-action="Details" asp-route-id="@playlist.Id" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@playlist.Id" class="btn btn-outline-secondary btn-sm">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@playlist.Id" class="btn btn-outline-danger btn-sm">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-music fa-4x text-muted mb-3"></i>
+                <h4>No playlists found</h4>
+                <p class="text-muted">
+                    @if (!string.IsNullOrEmpty(Model.SearchTerm) || Model.SelectedMoodId.HasValue)
+                    {
+                        <span>Try adjusting your search criteria or</span>
+                    }
+                    else
+                    {
+                        <span>You haven't created any playlists yet.</span>
+                    }
+                </p>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Create Your First Playlist
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}

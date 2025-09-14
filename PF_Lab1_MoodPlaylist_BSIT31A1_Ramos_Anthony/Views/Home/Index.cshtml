@@ -1,0 +1,111 @@
+@{
+    ViewData["Title"] = "MoodPlaylist - Create playlists based on your mood";
+}
+
+<div class="container-fluid">
+    <!-- Hero Section -->
+    <div class="row py-5 bg-primary text-white mb-5">
+        <div class="col-lg-12 text-center">
+            <h1 class="display-3 mb-3">
+                <i class="fas fa-music me-3"></i>
+                Welcome to MoodPlaylist
+            </h1>
+            <p class="lead mb-4">
+                Create and organize your YouTube playlists based on your mood. 
+                Whether you're feeling happy, sad, energetic, or relaxed - we've got you covered!
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a asp-controller="Playlist" asp-action="Index" class="btn btn-light btn-lg">
+                    <i class="fas fa-list-music me-2"></i>View My Playlists
+                </a>
+                <a asp-controller="Playlist" asp-action="Create" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-plus me-2"></i>Create New Playlist
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <h2 class="text-center mb-5">Why Choose MoodPlaylist?</h2>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-tags fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Mood-Based Organization</h5>
+                    <p class="card-text">
+                        Tag your playlists with moods like Happy, Sad, Energetic, or Relaxed. 
+                        Find the perfect playlist for any moment!
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fab fa-youtube fa-3x text-danger mb-3"></i>
+                    <h5 class="card-title">YouTube Integration</h5>
+                    <p class="card-text">
+                        Add any YouTube video to your playlists. Watch embedded videos 
+                        directly in the app or open them in YouTube.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-search fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">Smart Search</h5>
+                    <p class="card-text">
+                        Search across playlist names, track titles, and moods. 
+                        Find what you're looking for quickly and easily.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Start Section -->
+    <div class="row py-5 bg-light">
+        <div class="col-lg-8 mx-auto text-center">
+            <h3 class="mb-4">Get Started in 3 Easy Steps</h3>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                            <span class="fw-bold">1</span>
+                        </div>
+                        <h6>Create a Playlist</h6>
+                        <small class="text-muted">Give it a name and select moods</small>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                            <span class="fw-bold">2</span>
+                        </div>
+                        <h6>Add YouTube Tracks</h6>
+                        <small class="text-muted">Paste YouTube URLs to build your collection</small>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                            <span class="fw-bold">3</span>
+                        </div>
+                        <h6>Enjoy Your Music</h6>
+                        <small class="text-muted">Watch videos and discover new tracks</small>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <a asp-controller="Playlist" asp-action="Create" class="btn btn-primary btn-lg">
+                    <i class="fas fa-rocket me-2"></i>Start Creating Now
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

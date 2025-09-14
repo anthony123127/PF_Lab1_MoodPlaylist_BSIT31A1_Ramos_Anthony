@@ -1,0 +1,85 @@
+@model PF_Lab1_MoodPlaylist_BSIT31A1_Ramos_Anthony.Models.CreatePlaylistViewModel
+@{
+    ViewData["Title"] = "Create Playlist - MoodPlaylist";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="fas fa-plus-circle me-2"></i>
+                    Create New Playlist
+                </h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">Playlist Name</label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter playlist name..." />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Select Moods</label>
+                        <div class="card">
+                            <div class="card-body">
+                                @if (Model.AvailableMoods.Any())
+                                {
+                                    <div class="row">
+                                        @for (int i = 0; i < Model.AvailableMoods.Count; i++)
+                                        {
+                                            <div class="col-md-6 mb-2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" 
+                                                           type="checkbox" 
+                                                           id="mood_@Model.AvailableMoods[i].Id"
+                                                           name="SelectedMoodIds" 
+                                                           value="@Model.AvailableMoods[i].Id"
+                                                           @(Model.SelectedMoodIds.Contains(Model.AvailableMoods[i].Id) ? "checked" : "") />
+                                                    <label class="form-check-label" for="mood_@Model.AvailableMoods[i].Id">
+                                                        <span class="badge bg-secondary">
+                                                            <i class="fas fa-tag"></i> @Model.AvailableMoods[i].Name
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="text-center py-3">
+                                        <p class="text-muted mb-2">No moods available</p>
+                                        <a asp-action="CreateMood" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-plus"></i> Create First Mood
+                                        </a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <small class="form-text text-muted">
+                            Select one or more moods that match this playlist's vibe
+                        </small>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Playlists
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Create Playlist
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}

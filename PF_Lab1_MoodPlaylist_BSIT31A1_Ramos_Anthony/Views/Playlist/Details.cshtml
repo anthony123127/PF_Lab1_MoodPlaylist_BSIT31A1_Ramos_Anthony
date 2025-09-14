@@ -1,0 +1,157 @@
+@model PF_Lab1_MoodPlaylist_BSIT31A1_Ramos_Anthony.Models.PlaylistDetailsViewModel
+@{
+    ViewData["Title"] = Model.Playlist.Name + " - MoodPlaylist";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <!-- Playlist Header -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="mb-2">
+                            <i class="fas fa-list-music me-2"></i>
+                            @Model.Playlist.Name
+                        </h1>
+                        
+                        @if (Model.Moods.Any())
+                        {
+                            <div class="mb-3">
+                                <h6 class="text-muted mb-2">Moods:</h6>
+                                @foreach (var mood in Model.Moods)
+                                {
+                                    <span class="badge bg-primary me-1">
+                                        <i class="fas fa-tag"></i> @mood.Name
+                                    </span>
+                                }
+                            </div>
+                        }
+                        
+                        <p class="text-muted">
+                            <i class="fas fa-music me-1"></i>
+                            @Model.Tracks.Count tracks
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <div class="btn-group-vertical d-grid">
+                            <a asp-action="AddTrack" asp-route-id="@Model.Playlist.Id" class="btn btn-primary mb-2">
+                                <i class="fas fa-plus"></i> Add Track
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@Model.Playlist.Id" class="btn btn-outline-secondary mb-2">
+                                <i class="fas fa-edit"></i> Edit Playlist
+                            </a>
+                            <a asp-action="Index" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left"></i> Back to Playlists
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracks Section -->
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-music me-2"></i>
+                    Tracks
+                </h4>
+            </div>
+            <div class="card-body">
+                @if (Model.Tracks.Any())
+                {
+                    <div class="list-group">
+                        @for (int i = 0; i < Model.Tracks.Count; i++)
+                        {
+                            var track = Model.Tracks[i];
+                            <div class="list-group-item">
+                                <div class="row align-items-center">
+                                    <div class="col-auto">
+                                        <span class="badge bg-secondary rounded-pill">@(i + 1)</span>
+                                    </div>
+                                    <div class="col">
+                                        <h6 class="mb-1">@track.Title</h6>
+                                        <div class="d-flex align-items-center">
+                                            <a href="@track.YouTubeUrl" target="_blank" class="btn btn-sm btn-outline-danger me-2">
+                                                <i class="fab fa-youtube"></i> Watch on YouTube
+                                            </a>
+                                            <small class="text-muted">@track.YouTubeUrl</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <form asp-action="RemoveTrack" method="post" class="d-inline" 
+                                              onsubmit="return confirm('Are you sure you want to remove this track?');">
+                                            <input type="hidden" name="trackId" value="@track.Id" />
+                                            <input type="hidden" name="playlistId" value="@Model.Playlist.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                                
+                                @* Embed YouTube video *@
+                                @{
+                                    string videoId = "";
+                                    var uri = new Uri(track.YouTubeUrl);
+                                    
+                                    // Extract video ID from different YouTube URL formats
+                                    if (uri.Host.Contains("youtu.be"))
+                                    {
+                                        videoId = uri.Segments.LastOrDefault()?.Trim('/') ?? "";
+                                    }
+                                    else if (uri.Host.Contains("youtube.com"))
+                                    {
+                                        var query = System.Web.HttpUtility.ParseQueryString(uri.Query);
+                                        videoId = query["v"] ?? "";
+                                    }
+                                }
+                                
+                                @if (!string.IsNullOrEmpty(videoId))
+                                {
+                                    <div class="mt-3">
+                                        <div class="ratio ratio-16x9">
+                                            <iframe src="https://www.youtube.com/embed/@videoId" 
+                                                    title="@track.Title"
+                                                    allowfullscreen>
+                                            </iframe>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="fas fa-music fa-4x text-muted mb-3"></i>
+                        <h5>No tracks yet</h5>
+                        <p class="text-muted mb-3">Start building your playlist by adding some tracks!</p>
+                        <a asp-action="AddTrack" asp-route-id="@Model.Playlist.Id" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add First Track
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .list-group-item {
+            border: none;
+            border-bottom: 1px solid #dee2e6;
+            border-radius: 0;
+        }
+        .list-group-item:last-child {
+            border-bottom: none;
+        }
+        iframe {
+            border: none;
+        }
+    </style>
+}

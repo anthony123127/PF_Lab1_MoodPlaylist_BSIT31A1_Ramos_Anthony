@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36327.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PF_Lab1_MoodPlaylist_BSIT31A1_Ramos_Anthony", "PF_Lab1_MoodPlaylist_BSIT31A1_Ramos_Anthony\PF_Lab1_MoodPlaylist_BSIT31A1_Ramos_Anthony.csproj", "{B34E3B17-EA01-410B-8394-2B87E47F5C67}"
+	ProjectSection(ProjectDependencies) = postProject
+		{74A29BC1-3B59-4FF4-9A7C-090606A9E46B} = {74A29BC1-3B59-4FF4-9A7C-090606A9E46B}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MoodPlaylist.SQLite.Repository", "MoodPlaylist.SQLite.Repository\MoodPlaylist.SQLite.Repository.csproj", "{74A29BC1-3B59-4FF4-9A7C-090606A9E46B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MoodPlaylist.SQLite.Services", "MoodPlaylist.SQLite.Services\MoodPlaylist.SQLite.Services.csproj", "{88BF9DBA-2545-495C-B7D8-E47BA178E81C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B34E3B17-EA01-410B-8394-2B87E47F5C67}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B34E3B17-EA01-410B-8394-2B87E47F5C67}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B34E3B17-EA01-410B-8394-2B87E47F5C67}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B34E3B17-EA01-410B-8394-2B87E47F5C67}.Release|Any CPU.Build.0 = Release|Any CPU
+		{74A29BC1-3B59-4FF4-9A7C-090606A9E46B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{74A29BC1-3B59-4FF4-9A7C-090606A9E46B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{74A29BC1-3B59-4FF4-9A7C-090606A9E46B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{74A29BC1-3B59-4FF4-9A7C-090606A9E46B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88BF9DBA-2545-495C-B7D8-E47BA178E81C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88BF9DBA-2545-495C-B7D8-E47BA178E81C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88BF9DBA-2545-495C-B7D8-E47BA178E81C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88BF9DBA-2545-495C-B7D8-E47BA178E81C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EDA087B5-5565-4CEB-8B28-A789E116DC11}
+	EndGlobalSection
+EndGlobal

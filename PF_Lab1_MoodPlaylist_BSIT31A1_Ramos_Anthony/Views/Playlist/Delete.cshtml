@@ -1,0 +1,57 @@
+@model MoodPlaylist.SQLite.Repository.Models.Playlist
+@{
+    ViewData["Title"] = "Delete Playlist - MoodPlaylist";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Delete Playlist
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning" role="alert">
+                    <strong>Warning!</strong> This action cannot be undone. All tracks in this playlist will also be deleted.
+                </div>
+                
+                <h4>Are you sure you want to delete "@Model.Name"?</h4>
+                
+                <div class="mt-3 mb-3">
+                    <h6 class="text-muted">Playlist Details:</h6>
+                    <ul class="list-unstyled">
+                        <li><strong>Name:</strong> @Model.Name</li>
+                        <li><strong>Tracks:</strong> @(Model.Tracks?.Count ?? 0) tracks</li>
+                        @if (Model.PlaylistMoods?.Any() == true)
+                        {
+                            <li>
+                                <strong>Moods:</strong> 
+                                @foreach (var playlistMood in Model.PlaylistMoods)
+                                {
+                                    <span class="badge bg-secondary me-1">@playlistMood.Mood.Name</span>
+                                }
+                            </li>
+                        }
+                    </ul>
+                </div>
+
+                <form asp-action="Delete" method="post">
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Yes, Delete Playlist
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}

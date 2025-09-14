@@ -1,0 +1,63 @@
+@model PF_Lab1_MoodPlaylist_BSIT31A1_Ramos_Anthony.Models.CreateMoodViewModel
+@{
+    ViewData["Title"] = "Create Mood - MoodPlaylist";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="fas fa-tags me-2"></i>
+                    Create New Mood
+                </h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="CreateMood" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="Name" class="form-label">Mood Name</label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter mood name..." />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                        <div class="form-text">
+                            Examples: Happy, Sad, Energetic, Relaxed, Focus, Party, Workout
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Playlists
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create Mood
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Existing Moods Info -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    About Moods
+                </h6>
+            </div>
+            <div class="card-body">
+                <p class="small text-muted mb-2">
+                    Moods help you categorize and find your playlists based on how you're feeling or what you're doing.
+                </p>
+                <p class="small text-muted mb-0">
+                    You can assign multiple moods to each playlist to make them easier to discover later.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}
